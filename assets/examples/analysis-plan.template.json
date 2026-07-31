@@ -1,0 +1,92 @@
+{
+  "schema_version": "analysis-plan.v1",
+  "plan_id": "replace_plan_id",
+  "request_id": "replace_request_id",
+  "state": "PLAN_READY",
+  "question": "Replace with the exact research-request question.",
+  "capability_digest": "68c0aed01326f34d4be6b0a2a0b46870846d042a71b51136fe6befe8847a1151",
+  "tasks": [
+    {
+      "id": "normalize_market_series",
+      "title": "Normalize market series",
+      "analysis_intent": "Produce a typed market series at its observed grain.",
+      "implementation_spec": {
+        "operation": "select_and_normalize",
+        "expression_or_method": "Select allowed fields and cast the declared date and numeric types.",
+        "output_notes": "Preserve missing values and source lineage."
+      },
+      "executor": "coding_agent",
+      "user_visible": false,
+      "depends_on": [],
+      "inputs": [
+        {
+          "kind": "dataset",
+          "id": "market_series",
+          "version": "2026-07-31",
+          "fields": ["date", "value", "source_id"]
+        }
+      ],
+      "output_dataframe": {
+        "name": "market_series_df",
+        "grain": "one row per observed date",
+        "primary_key": ["date", "source_id"],
+        "columns": [
+          {
+            "name": "date",
+            "dtype": "date",
+            "unit": "calendar_date",
+            "frequency": "daily",
+            "currency": "not_applicable",
+            "semantic": "observation date",
+            "nullable": false
+          },
+          {
+            "name": "value",
+            "dtype": "float64",
+            "unit": "replace_unit",
+            "frequency": "daily",
+            "currency": "replace_currency_or_not_applicable",
+            "semantic": "replace exact metric meaning",
+            "nullable": true
+          },
+          {
+            "name": "source_id",
+            "dtype": "string",
+            "unit": "identifier",
+            "frequency": "daily",
+            "currency": "not_applicable",
+            "semantic": "source lineage",
+            "nullable": false
+          }
+        ]
+      },
+      "validators": [
+        {"type": "schema", "rule": "exact_declared_schema"},
+        {"type": "missingness", "max_rate": 0.2},
+        {"type": "range", "rule": "replace_declared_range"},
+        {"type": "frequency", "rule": "match_declared_frequency"},
+        {"type": "currency", "rule": "match_declared_currency"},
+        {"type": "dimension", "rule": "match_declared_unit"},
+        {"type": "prior_consistency", "rule": "replace_prior"}
+      ],
+      "cache": {
+        "enabled": true,
+        "bind": [
+          "task_plan_hash",
+          "data_versions",
+          "code_hash",
+          "capability_digest",
+          "dependency_hashes",
+          "request_as_of"
+        ]
+      },
+      "report_role": "typed source series"
+    }
+  ],
+  "deliverable_task_ids": ["normalize_market_series"],
+  "output_intent": {
+    "analysis_depth": "deep",
+    "charts": ["replace_chart_intent"],
+    "research_only": true
+  }
+}

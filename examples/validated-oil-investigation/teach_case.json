@@ -1,0 +1,46 @@
+{
+  "benchmark": {
+    "expected_failure": "plan validator rejects ambiguous currency",
+    "minimal_failing_input": "A monetary series omitted its declared currency."
+  },
+  "failure_class": "plan",
+  "fix_target": {
+    "change": "Require explicit currency or not_applicable.",
+    "component": "plan_prompt"
+  },
+  "pr_proposal": {
+    "auto_merge": false,
+    "human_review_required": true,
+    "merged": false,
+    "reference": "proposal://teach_currency_001",
+    "state": "PR_REVIEW_REQUIRED",
+    "summary": "Add currency declaration benchmark and prompt repair."
+  },
+  "regressions": {
+    "focused": {
+      "receipt_sha256": "fcc0e9c3926f648a19f39aa0d5121db076e409999f2568eca8aac1db6ae7d96f",
+      "scope": "focused",
+      "status": "PASS",
+      "tests": [
+        "test_currency_required"
+      ]
+    },
+    "full": {
+      "receipt_sha256": "1d51dacf007d5a41755ac936d27d57a3a1b1e8446b42e799fff9bee8d5ec3fc0",
+      "scope": "full",
+      "status": "PASS",
+      "tests": [
+        "self_test_all_contracts"
+      ]
+    }
+  },
+  "reproduction": {
+    "input_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "observed_failure": "currency field was missing before plan compilation",
+    "receipt_sha256": "fd58a7d79bf89e674019631dd36491991659e93fed0fff8fc2e9829681a9d34a",
+    "state": "FAILURE_REPRODUCED"
+  },
+  "schema_version": "teach-case.v1",
+  "state": "PR_REVIEW_REQUIRED",
+  "teach_case_id": "teach_currency_001"
+}

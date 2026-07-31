@@ -1,0 +1,7 @@
+interface:
+  display_name: "Bridgewater PAT Investment Research"
+  short_description: "Compile and validate PAT-style investment investigations"
+  brand_color: "#244A64"
+  default_prompt: "Use $bridgewater-pat-research to turn this investment question into a permission-bound typed analysis plan, validate the DAG and results, and return a diagnosable research package."
+policy:
+  allow_implicit_invocation: true

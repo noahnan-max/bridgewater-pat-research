@@ -1,0 +1,39 @@
+{
+  "schema_version": "research-request.v1",
+  "request_id": "replace_request_id",
+  "question": "Replace with a bounded investment investigation question.",
+  "user_context": {
+    "identity_ref": "replace_stable_role_reference",
+    "role": "investment_researcher"
+  },
+  "capabilities": {
+    "datasets": [
+      {
+        "id": "market_series",
+        "version": "2026-07-31",
+        "access": "read",
+        "fields": ["date", "value", "source_id"]
+      }
+    ],
+    "document_collections": [
+      {
+        "id": "research_documents",
+        "version": "2026-07-31",
+        "access": "read"
+      }
+    ],
+    "tools": [
+      {
+        "id": "time_series_catalog",
+        "version": "v1",
+        "access": "read"
+      }
+    ]
+  },
+  "output_intent": {
+    "analysis_depth": "deep",
+    "charts": ["replace_chart_intent"],
+    "research_only": true
+  },
+  "as_of": "2026-07-31T00:00:00+08:00"
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "task-result.v1",
+  "result_id": "replace_result_id",
+  "plan_id": "replace_plan_id",
+  "task_id": "replace_task_id",
+  "state": "VALIDATING",
+  "plan_hash": "replace_with_compiler_plan_hash",
+  "task_plan_hash": "replace_with_compiler_task_hash",
+  "capability_digest": "replace_with_compiler_capability_digest",
+  "code_receipt": {
+    "language": "python",
+    "source": "def run_declared_task(declared_inputs):\n    return declared_inputs\n",
+    "sha256": "replace_with_code_sha256"
+  },
+  "input_receipts": [
+    {
+      "id": "replace_exact_input_id",
+      "kind": "dataset",
+      "sha256": "replace_with_input_artifact_sha256",
+      "source_ref": "capability:replace_exact_input_id@replace_version"
+    }
+  ],
+  "output": {
+    "dataframe_name": "replace_exact_planned_name",
+    "row_count": 1,
+    "columns": [
+      {
+        "name": "replace_column",
+        "dtype": "string",
+        "unit": "identifier",
+        "frequency": "static",
+        "currency": "not_applicable",
+        "semantic": "replace exact meaning",
+        "nullable": false
+      }
+    ],
+    "rows": [
+      {
+        "replace_column": "replace_value"
+      }
+    ],
+    "data_sha256": "replace_with_canonical_rows_sha256"
+  },
+  "diagnostics": [
+    {
+      "check": "replace_diagnostic",
+      "status": "PASS",
+      "evidence": "replace with deterministic diagnostic evidence"
+    }
+  ],
+  "validation_results": [
+    {"type": "schema", "status": "PASS", "evidence": "replace evidence"},
+    {"type": "missingness", "status": "PASS", "evidence": "replace evidence"},
+    {"type": "range", "status": "PASS", "evidence": "replace evidence"},
+    {"type": "frequency", "status": "PASS", "evidence": "replace evidence"},
+    {"type": "currency", "status": "PASS", "evidence": "replace evidence"},
+    {"type": "dimension", "status": "PASS", "evidence": "replace evidence"},
+    {"type": "prior_consistency", "status": "PASS", "evidence": "replace evidence"}
+  ],
+  "validation_receipt": {
+    "engine": "ordinary_runtime",
+    "task_id": "replace_task_id",
+    "output_data_sha256": "replace_with_canonical_rows_sha256",
+    "validation_results_sha256": "replace_with_validation_results_sha256",
+    "receipt_sha256": "replace_with_validation_receipt_sha256"
+  },
+  "cache_receipt": {
+    "task_plan_hash": "replace_with_compiler_task_hash",
+    "capability_digest": "replace_with_compiler_capability_digest",
+    "code_hash": "replace_with_code_sha256",
+    "request_as_of": "replace_exact_request_as_of",
+    "data_versions": {},
+    "dependency_hashes": {},
+    "output_data_sha256": "replace_with_canonical_rows_sha256"
+  },
+  "lineage": {
+    "inputs": [
+      "replace_exact_input_id"
+    ],
+    "output_data_sha256": "replace_with_canonical_rows_sha256",
+    "code_sha256": "replace_with_code_sha256",
+    "derived_artifact": true,
+    "authoritative_write": false
+  }
+}

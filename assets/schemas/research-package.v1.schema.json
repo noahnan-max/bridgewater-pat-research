@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-package.v1",
+  "title": "PAT evidence-bearing research package",
+  "$comment": "The deterministic validator recompiles the request and plan, revalidates every embedded task result, resolves evidence references, and rejects trading or credential semantics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "package_id",
+    "state",
+    "research_only",
+    "plan_hash",
+    "capability_digest",
+    "conclusions",
+    "dataframes",
+    "charts",
+    "diagnostics",
+    "sources",
+    "lineage",
+    "execution_trace",
+    "task_receipts",
+    "task_results",
+    "risk_notice",
+    "decision_boundary"
+  ],
+  "properties": {
+    "schema_version": {"const": "research-package.v1"},
+    "package_id": {"type": "string", "minLength": 1},
+    "state": {"const": "RESEARCH_READY"},
+    "research_only": {"const": true},
+    "plan_hash": {"$ref": "#/$defs/sha256"},
+    "capability_digest": {"$ref": "#/$defs/sha256"},
+    "conclusions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "evidence_refs"],
+        "properties": {
+          "text": {"type": "string", "minLength": 1},
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "dataframes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "task_id", "data_sha256", "lineage_ref"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "task_id": {"type": "string", "minLength": 1},
+          "data_sha256": {"$ref": "#/$defs/sha256"},
+          "lineage_ref": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "charts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "dataframe_id"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "dataframe_id": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"const": "PASS"},
+          "evidence": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "version": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "lineage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "authoritative_write"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "authoritative_write": {"const": false}
+        }
+      }
+    },
+    "execution_trace": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task_id", "status"],
+        "properties": {
+          "task_id": {"type": "string", "minLength": 1},
+          "status": {"const": "PASS"}
+        }
+      }
+    },
+    "task_receipts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task_id", "task_plan_hash", "validation_status", "result_hash"],
+        "properties": {
+          "task_id": {"type": "string", "minLength": 1},
+          "task_plan_hash": {"$ref": "#/$defs/sha256"},
+          "validation_status": {"const": "PASS"},
+          "result_hash": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "task_results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "task-result.v1.schema.json"}
+    },
+    "risk_notice": {"type": "string", "minLength": 40},
+    "decision_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trade_instruction_absent",
+        "portfolio_decision_absent",
+        "broker_interface_absent"
+      ],
+      "properties": {
+        "trade_instruction_absent": {"const": true},
+        "portfolio_decision_absent": {"const": true},
+        "broker_interface_absent": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

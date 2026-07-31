@@ -1,0 +1,544 @@
+{
+  "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+  "deliverable_task_ids": [
+    "chart_frame"
+  ],
+  "output_intent": {
+    "analysis_depth": "deep",
+    "charts": [
+      "historical_scatter"
+    ],
+    "research_only": true
+  },
+  "plan_id": "plan_oil_001",
+  "question": "How does the current Middle East conflict compare with historical oil-supply disruptions, and what do the analogs imply for oil-price sensitivity?",
+  "request_id": "req_oil_001",
+  "schema_version": "analysis-plan.v1",
+  "state": "PLAN_READY",
+  "tasks": [
+    {
+      "analysis_intent": "Produce a typed research frame for oil_events.",
+      "cache": {
+        "bind": [
+          "task_plan_hash",
+          "data_versions",
+          "code_hash",
+          "capability_digest",
+          "dependency_hashes",
+          "request_as_of"
+        ],
+        "enabled": true
+      },
+      "depends_on": [],
+      "executor": "coding_agent",
+      "id": "oil_events",
+      "implementation_spec": {
+        "expression_or_method": "Select allowed fields, retain source IDs, and normalize declared date and numeric types.",
+        "operation": "select_and_normalize_oil_events",
+        "output_notes": "Preserve missing values and source lineage without silent coercion."
+      },
+      "inputs": [
+        {
+          "fields": [
+            "event_id",
+            "date",
+            "country",
+            "supply_loss_mbd",
+            "brent_return_30d",
+            "source_id"
+          ],
+          "id": "oil_event_series",
+          "kind": "dataset",
+          "version": "2026-07-30"
+        }
+      ],
+      "output_dataframe": {
+        "columns": [
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "event_id",
+            "nullable": false,
+            "semantic": "historical event key",
+            "unit": "identifier"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "date",
+            "frequency": "event",
+            "name": "date",
+            "nullable": false,
+            "semantic": "event start date",
+            "unit": "calendar_date"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "country",
+            "nullable": false,
+            "semantic": "affected producer",
+            "unit": "country"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "float64",
+            "frequency": "daily",
+            "name": "supply_loss_mbd",
+            "nullable": true,
+            "semantic": "estimated supply loss",
+            "unit": "million_barrels_per_day"
+          },
+          {
+            "currency": "USD",
+            "dtype": "float64",
+            "frequency": "event_window_30d",
+            "name": "brent_return_30d",
+            "nullable": true,
+            "semantic": "Brent price return",
+            "unit": "decimal_return"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "source_id",
+            "nullable": false,
+            "semantic": "source lineage",
+            "unit": "identifier"
+          }
+        ],
+        "grain": "one row per declared research observation",
+        "name": "oil_events_df",
+        "primary_key": [
+          "event_id",
+          "date"
+        ]
+      },
+      "report_role": "structured evidence",
+      "title": "Oil Events",
+      "user_visible": false,
+      "validators": [
+        {
+          "rule": "exact_declared_schema",
+          "type": "schema"
+        },
+        {
+          "max_rate": 0.2,
+          "type": "missingness"
+        },
+        {
+          "rule": "declared_domain_ranges",
+          "type": "range"
+        },
+        {
+          "rule": "match_declared_frequency",
+          "type": "frequency"
+        },
+        {
+          "rule": "match_declared_currency",
+          "type": "currency"
+        },
+        {
+          "rule": "match_declared_unit",
+          "type": "dimension"
+        },
+        {
+          "rule": "flag_not_coerce",
+          "type": "prior_consistency"
+        }
+      ]
+    },
+    {
+      "analysis_intent": "Produce a typed research frame for event_docs.",
+      "cache": {
+        "bind": [
+          "task_plan_hash",
+          "data_versions",
+          "code_hash",
+          "capability_digest",
+          "dependency_hashes",
+          "request_as_of"
+        ],
+        "enabled": true
+      },
+      "depends_on": [],
+      "executor": "coding_agent",
+      "id": "event_docs",
+      "implementation_spec": {
+        "expression_or_method": "Extract event-linked claims, dates, and source locators without inventing missing links.",
+        "operation": "extract_event_claims",
+        "output_notes": "Preserve missing values and source lineage without silent coercion."
+      },
+      "inputs": [
+        {
+          "id": "macro_research_memos",
+          "kind": "document_collection",
+          "version": "2026-07-30"
+        }
+      ],
+      "output_dataframe": {
+        "columns": [
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "static",
+            "name": "document_id",
+            "nullable": false,
+            "semantic": "document key",
+            "unit": "identifier"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "event_id",
+            "nullable": false,
+            "semantic": "linked event key",
+            "unit": "identifier"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "date",
+            "frequency": "event",
+            "name": "published_date",
+            "nullable": false,
+            "semantic": "publication date",
+            "unit": "calendar_date"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "claim",
+            "nullable": false,
+            "semantic": "source-bounded research claim",
+            "unit": "text"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "source_url",
+            "nullable": false,
+            "semantic": "source locator",
+            "unit": "url"
+          }
+        ],
+        "grain": "one row per declared research observation",
+        "name": "event_docs_df",
+        "primary_key": [
+          "document_id",
+          "event_id"
+        ]
+      },
+      "report_role": "unstructured evidence",
+      "title": "Event Docs",
+      "user_visible": false,
+      "validators": [
+        {
+          "rule": "exact_declared_schema",
+          "type": "schema"
+        },
+        {
+          "max_rate": 0.2,
+          "type": "missingness"
+        },
+        {
+          "rule": "declared_domain_ranges",
+          "type": "range"
+        },
+        {
+          "rule": "match_declared_frequency",
+          "type": "frequency"
+        },
+        {
+          "rule": "match_declared_currency",
+          "type": "currency"
+        },
+        {
+          "rule": "match_declared_unit",
+          "type": "dimension"
+        },
+        {
+          "rule": "flag_not_coerce",
+          "type": "prior_consistency"
+        }
+      ]
+    },
+    {
+      "analysis_intent": "Produce a typed research frame for historical_analogs.",
+      "cache": {
+        "bind": [
+          "task_plan_hash",
+          "data_versions",
+          "code_hash",
+          "capability_digest",
+          "dependency_hashes",
+          "request_as_of"
+        ],
+        "enabled": true
+      },
+      "depends_on": [
+        "oil_events",
+        "event_docs"
+      ],
+      "executor": "coding_agent",
+      "id": "historical_analogs",
+      "implementation_spec": {
+        "expression_or_method": "Aggregate event windows by event_id, join document context, and retain non-comparability flags.",
+        "operation": "build_historical_analogs",
+        "output_notes": "Preserve missing values and source lineage without silent coercion."
+      },
+      "inputs": [
+        {
+          "dataframe": "oil_events_df",
+          "fields": [
+            "event_id",
+            "date",
+            "country",
+            "supply_loss_mbd",
+            "brent_return_30d",
+            "source_id"
+          ],
+          "id": "oil_events",
+          "kind": "task"
+        },
+        {
+          "dataframe": "event_docs_df",
+          "fields": [
+            "document_id",
+            "event_id",
+            "published_date",
+            "claim",
+            "source_url"
+          ],
+          "id": "event_docs",
+          "kind": "task"
+        }
+      ],
+      "output_dataframe": {
+        "columns": [
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "event_id",
+            "nullable": false,
+            "semantic": "historical event key",
+            "unit": "identifier"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "date",
+            "frequency": "event",
+            "name": "event_date",
+            "nullable": false,
+            "semantic": "event start date",
+            "unit": "calendar_date"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "float64",
+            "frequency": "event",
+            "name": "peak_supply_loss_mbd",
+            "nullable": true,
+            "semantic": "peak supply loss",
+            "unit": "million_barrels_per_day"
+          },
+          {
+            "currency": "USD",
+            "dtype": "float64",
+            "frequency": "event_window_30d",
+            "name": "brent_return_30d",
+            "nullable": true,
+            "semantic": "Brent price return",
+            "unit": "decimal_return"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "context_summary",
+            "nullable": false,
+            "semantic": "document-grounded context",
+            "unit": "text"
+          }
+        ],
+        "grain": "one row per declared research observation",
+        "name": "historical_analogs_df",
+        "primary_key": [
+          "event_id"
+        ]
+      },
+      "report_role": "historical comparison",
+      "title": "Historical Analogs",
+      "user_visible": false,
+      "validators": [
+        {
+          "rule": "exact_declared_schema",
+          "type": "schema"
+        },
+        {
+          "max_rate": 0.2,
+          "type": "missingness"
+        },
+        {
+          "rule": "declared_domain_ranges",
+          "type": "range"
+        },
+        {
+          "rule": "match_declared_frequency",
+          "type": "frequency"
+        },
+        {
+          "rule": "match_declared_currency",
+          "type": "currency"
+        },
+        {
+          "rule": "match_declared_unit",
+          "type": "dimension"
+        },
+        {
+          "rule": "flag_not_coerce",
+          "type": "prior_consistency"
+        }
+      ]
+    },
+    {
+      "analysis_intent": "Produce a typed research frame for chart_frame.",
+      "cache": {
+        "bind": [
+          "task_plan_hash",
+          "data_versions",
+          "code_hash",
+          "capability_digest",
+          "dependency_hashes",
+          "request_as_of"
+        ],
+        "enabled": true
+      },
+      "depends_on": [
+        "historical_analogs"
+      ],
+      "executor": "coding_agent",
+      "id": "chart_frame",
+      "implementation_spec": {
+        "expression_or_method": "Add deterministic labels while preserving all analog measures and event grain.",
+        "operation": "prepare_scatter_chart_frame",
+        "output_notes": "Preserve missing values and source lineage without silent coercion."
+      },
+      "inputs": [
+        {
+          "dataframe": "historical_analogs_df",
+          "fields": [
+            "event_id",
+            "event_date",
+            "peak_supply_loss_mbd",
+            "brent_return_30d",
+            "context_summary"
+          ],
+          "id": "historical_analogs",
+          "kind": "task"
+        }
+      ],
+      "output_dataframe": {
+        "columns": [
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "event_id",
+            "nullable": false,
+            "semantic": "historical event key",
+            "unit": "identifier"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "date",
+            "frequency": "event",
+            "name": "event_date",
+            "nullable": false,
+            "semantic": "event start date",
+            "unit": "calendar_date"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "float64",
+            "frequency": "event",
+            "name": "peak_supply_loss_mbd",
+            "nullable": true,
+            "semantic": "peak supply loss",
+            "unit": "million_barrels_per_day"
+          },
+          {
+            "currency": "USD",
+            "dtype": "float64",
+            "frequency": "event_window_30d",
+            "name": "brent_return_30d",
+            "nullable": true,
+            "semantic": "Brent price return",
+            "unit": "decimal_return"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "context_summary",
+            "nullable": false,
+            "semantic": "document-grounded context",
+            "unit": "text"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "label",
+            "nullable": false,
+            "semantic": "chart label",
+            "unit": "text"
+          }
+        ],
+        "grain": "one row per declared research observation",
+        "name": "chart_frame_df",
+        "primary_key": [
+          "event_id"
+        ]
+      },
+      "report_role": "deliverable chart",
+      "title": "Chart Frame",
+      "user_visible": false,
+      "validators": [
+        {
+          "rule": "exact_declared_schema",
+          "type": "schema"
+        },
+        {
+          "max_rate": 0.2,
+          "type": "missingness"
+        },
+        {
+          "rule": "declared_domain_ranges",
+          "type": "range"
+        },
+        {
+          "rule": "match_declared_frequency",
+          "type": "frequency"
+        },
+        {
+          "rule": "match_declared_currency",
+          "type": "currency"
+        },
+        {
+          "rule": "match_declared_unit",
+          "type": "dimension"
+        },
+        {
+          "rule": "flag_not_coerce",
+          "type": "prior_consistency"
+        }
+      ]
+    }
+  ]
+}

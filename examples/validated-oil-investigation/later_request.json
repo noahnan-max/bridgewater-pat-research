@@ -1,0 +1,48 @@
+{
+  "as_of": "2030-01-01T00:00:00+08:00",
+  "capabilities": {
+    "datasets": [
+      {
+        "access": "read",
+        "fields": [
+          "event_id",
+          "date",
+          "country",
+          "supply_loss_mbd",
+          "brent_return_30d",
+          "source_id"
+        ],
+        "id": "oil_event_series",
+        "version": "2026-07-30"
+      }
+    ],
+    "document_collections": [
+      {
+        "access": "read",
+        "id": "macro_research_memos",
+        "version": "2026-07-30"
+      }
+    ],
+    "tools": [
+      {
+        "access": "read",
+        "id": "time_series_catalog",
+        "version": "v3"
+      }
+    ]
+  },
+  "output_intent": {
+    "analysis_depth": "deep",
+    "charts": [
+      "historical_scatter"
+    ],
+    "research_only": true
+  },
+  "question": "How does the current Middle East conflict compare with historical oil-supply disruptions, and what do the analogs imply for oil-price sensitivity?",
+  "request_id": "req_oil_001",
+  "schema_version": "research-request.v1",
+  "user_context": {
+    "identity_ref": "macro_research_role",
+    "role": "macro_researcher"
+  }
+}

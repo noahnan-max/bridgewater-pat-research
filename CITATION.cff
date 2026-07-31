@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this Skill, please cite the repository and the original public sources listed in NOTICE.md."
+title: "Bridgewater PAT Investment Research"
+type: software
+version: 1.0.0
+date-released: 2026-07-31
+authors:
+  - family-names: "noahnan-max"
+repository-code: "https://github.com/noahnan-max/bridgewater-pat-research"
+url: "https://github.com/noahnan-max/bridgewater-pat-research"
+license: MIT
+keywords:
+  - investment research
+  - AI agent
+  - compiler
+  - DataFrame DAG
+  - deterministic validation
+  - research workflow

@@ -1,0 +1,72 @@
+{
+  "schema_version": "research-package.v1",
+  "package_id": "replace_package_id",
+  "state": "RESEARCH_READY",
+  "research_only": true,
+  "plan_hash": "replace_with_compiler_plan_hash",
+  "capability_digest": "replace_with_compiler_capability_digest",
+  "conclusions": [
+    {
+      "text": "Replace with a source-bounded research conclusion.",
+      "evidence_refs": ["df:replace_dataframe_id"]
+    }
+  ],
+  "dataframes": [
+    {
+      "id": "replace_dataframe_id",
+      "task_id": "replace_task_id",
+      "data_sha256": "replace_with_output_data_sha256",
+      "lineage_ref": "lineage:replace_task_id"
+    }
+  ],
+  "charts": [
+    {
+      "id": "replace_chart_id",
+      "dataframe_id": "replace_dataframe_id"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "replace_diagnostic_id",
+      "status": "PASS",
+      "evidence": "replace with deterministic diagnostic evidence"
+    }
+  ],
+  "sources": [
+    {
+      "id": "replace_exact_source_id",
+      "version": "replace_exact_source_version"
+    }
+  ],
+  "lineage": [
+    {
+      "id": "replace_task_id",
+      "authoritative_write": false
+    }
+  ],
+  "execution_trace": [
+    {
+      "task_id": "replace_task_id",
+      "status": "PASS"
+    }
+  ],
+  "task_receipts": [
+    {
+      "task_id": "replace_task_id",
+      "task_plan_hash": "replace_with_compiler_task_hash",
+      "validation_status": "PASS",
+      "result_hash": "replace_with_validated_result_hash"
+    }
+  ],
+  "task_results": [
+    {
+      "replace_with": "one complete task-result.v1 object per compiled task"
+    }
+  ],
+  "risk_notice": "AI-generated research may contain material inaccuracies, defects, or security weaknesses; diagnostics and sources require human review.",
+  "decision_boundary": {
+    "trade_instruction_absent": true,
+    "portfolio_decision_absent": true,
+    "broker_interface_absent": true
+  }
+}

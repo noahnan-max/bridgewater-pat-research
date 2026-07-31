@@ -1,0 +1,165 @@
+{
+  "cache_receipt": {
+    "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+    "code_hash": "07b23f3467e0d7d00d11fa46eea9e189b6dfe3b35c095789793c51b2bad405b2",
+    "data_versions": {
+      "oil_event_series": "2026-07-30"
+    },
+    "dependency_hashes": {},
+    "output_data_sha256": "e9919246515eaaeb93ad4663ca649fde815187c4ce0e1b65ea6dde87bd14a575",
+    "request_as_of": "2026-07-31T00:00:00+08:00",
+    "task_plan_hash": "54f6b0b9259b50e6ade0079784d3575f5e4ec5e4aac0b5b8db0ec85b9a37eeba"
+  },
+  "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+  "code_receipt": {
+    "language": "python",
+    "sha256": "07b23f3467e0d7d00d11fa46eea9e189b6dfe3b35c095789793c51b2bad405b2",
+    "source": "def run_oil_events(declared_inputs):\n    \"\"\"Generated task-scoped implementation fixture.\"\"\"\n    return declared_inputs\n"
+  },
+  "diagnostics": [
+    {
+      "check": "row_and_range_summary",
+      "evidence": "one materialized row checked against the exact schema",
+      "status": "PASS"
+    }
+  ],
+  "input_receipts": [
+    {
+      "id": "oil_event_series",
+      "kind": "dataset",
+      "sha256": "04439f5b9bca8b6585d5ab9f6cdc7635e3c4b39350e7e85babdae6b107e21259",
+      "source_ref": "capability:oil_event_series@2026-07-30"
+    }
+  ],
+  "lineage": {
+    "authoritative_write": false,
+    "code_sha256": "07b23f3467e0d7d00d11fa46eea9e189b6dfe3b35c095789793c51b2bad405b2",
+    "derived_artifact": true,
+    "inputs": [
+      "oil_event_series"
+    ],
+    "output_data_sha256": "e9919246515eaaeb93ad4663ca649fde815187c4ce0e1b65ea6dde87bd14a575"
+  },
+  "output": {
+    "columns": [
+      {
+        "currency": "not_applicable",
+        "dtype": "string",
+        "frequency": "event",
+        "name": "event_id",
+        "nullable": false,
+        "semantic": "historical event key",
+        "unit": "identifier"
+      },
+      {
+        "currency": "not_applicable",
+        "dtype": "date",
+        "frequency": "event",
+        "name": "date",
+        "nullable": false,
+        "semantic": "event start date",
+        "unit": "calendar_date"
+      },
+      {
+        "currency": "not_applicable",
+        "dtype": "string",
+        "frequency": "event",
+        "name": "country",
+        "nullable": false,
+        "semantic": "affected producer",
+        "unit": "country"
+      },
+      {
+        "currency": "not_applicable",
+        "dtype": "float64",
+        "frequency": "daily",
+        "name": "supply_loss_mbd",
+        "nullable": true,
+        "semantic": "estimated supply loss",
+        "unit": "million_barrels_per_day"
+      },
+      {
+        "currency": "USD",
+        "dtype": "float64",
+        "frequency": "event_window_30d",
+        "name": "brent_return_30d",
+        "nullable": true,
+        "semantic": "Brent price return",
+        "unit": "decimal_return"
+      },
+      {
+        "currency": "not_applicable",
+        "dtype": "string",
+        "frequency": "event",
+        "name": "source_id",
+        "nullable": false,
+        "semantic": "source lineage",
+        "unit": "identifier"
+      }
+    ],
+    "data_sha256": "e9919246515eaaeb93ad4663ca649fde815187c4ce0e1b65ea6dde87bd14a575",
+    "dataframe_name": "oil_events_df",
+    "row_count": 1,
+    "rows": [
+      {
+        "brent_return_30d": 1.0,
+        "country": "oil_events_country",
+        "date": "2020-01-01",
+        "event_id": "oil_events_event_id",
+        "source_id": "oil_events_source_id",
+        "supply_loss_mbd": 1.0
+      }
+    ]
+  },
+  "plan_hash": "828795aa2ea04f7f68002bc2662528cd3012b771ba45336fa8e1a1f7a73e6faa",
+  "plan_id": "plan_oil_001",
+  "result_id": "result_oil_events",
+  "schema_version": "task-result.v1",
+  "state": "VALIDATING",
+  "task_id": "oil_events",
+  "task_plan_hash": "54f6b0b9259b50e6ade0079784d3575f5e4ec5e4aac0b5b8db0ec85b9a37eeba",
+  "validation_receipt": {
+    "engine": "ordinary_runtime",
+    "output_data_sha256": "e9919246515eaaeb93ad4663ca649fde815187c4ce0e1b65ea6dde87bd14a575",
+    "receipt_sha256": "28818f9ddc02303d642e3069471bf399c55d0fcdd818742602efecfaabd2b0f4",
+    "task_id": "oil_events",
+    "validation_results_sha256": "85f4a2677ac0e48ccd859f00eb830ad7cf63623c013c5d9c17ff67b30956ebbc"
+  },
+  "validation_results": [
+    {
+      "evidence": "ordinary runtime checked currency",
+      "status": "PASS",
+      "type": "currency"
+    },
+    {
+      "evidence": "ordinary runtime checked dimension",
+      "status": "PASS",
+      "type": "dimension"
+    },
+    {
+      "evidence": "ordinary runtime checked frequency",
+      "status": "PASS",
+      "type": "frequency"
+    },
+    {
+      "evidence": "ordinary runtime checked missingness",
+      "status": "PASS",
+      "type": "missingness"
+    },
+    {
+      "evidence": "ordinary runtime checked prior_consistency",
+      "status": "PASS",
+      "type": "prior_consistency"
+    },
+    {
+      "evidence": "ordinary runtime checked range",
+      "status": "PASS",
+      "type": "range"
+    },
+    {
+      "evidence": "ordinary runtime checked schema",
+      "status": "PASS",
+      "type": "schema"
+    }
+  ]
+}

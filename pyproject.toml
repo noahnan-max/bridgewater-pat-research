@@ -1,0 +1,20 @@
+[project]
+name = "bridgewater-pat-research"
+version = "1.0.0"
+description = "A compiler-style AI Skill for permission-bound, typed, diagnosable investment investigation."
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "noahnan-max" }]
+keywords = ["investment-research", "ai-agent", "dataframe", "dag", "validation"]
+
+[project.urls]
+Homepage = "https://github.com/noahnan-max/bridgewater-pat-research"
+Repository = "https://github.com/noahnan-max/bridgewater-pat-research"
+Issues = "https://github.com/noahnan-max/bridgewater-pat-research/issues"
+
+[project.optional-dependencies]
+dev = ["jsonschema>=4.22,<5"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100

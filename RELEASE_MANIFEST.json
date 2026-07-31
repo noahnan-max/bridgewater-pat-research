@@ -1,0 +1,33 @@
+{
+  "release_manifest_version": "bridgewater-pat-public-release.v1",
+  "name": "bridgewater-pat-research",
+  "display_name": "Bridgewater PAT Investment Research",
+  "display_name_zh_cn": "桥水 PAT 投研",
+  "version": "1.0.0",
+  "license": "MIT",
+  "status": "PUBLIC_RELEASE_VALIDATED",
+  "source_skill_status": "PAT_SKILL_VALIDATED",
+  "source_skill_frozen_sha256": "aedbc06767f9b25e476378749fb4936b120cebd395ccc3e8d3e7dcc68e2261a1",
+  "public_release_sha256": "8f2738e81c87061e5ad564bb082dafc1da40840c46929a65adf0b734b430c941",
+  "public_release_hash_scope": "SHA-256 of sorted per-file SHA-256 lines for all release files except RELEASE_MANIFEST.json and ignored VCS/environment files",
+  "publication_excludes": [
+    "full English captions",
+    "full English transcript",
+    "full Chinese translation",
+    "captured third-party HTML",
+    "raw acquisition metadata",
+    "credentials and private data",
+    "local task traces and absolute paths"
+  ],
+  "verification": {
+    "self_test": "91/91 PASS",
+    "public_source_reference": "PASS",
+    "purity": "PASS",
+    "json_schema_fixtures": "5/5 PASS",
+    "public_safety_scan": "PASS",
+    "public_release_suite": "15/15 PASS",
+    "quick_validate": "PASS"
+  },
+  "github": null,
+  "skillhub": null
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "teach-case.v1",
+  "teach_case_id": "replace_teach_case_id",
+  "state": "PR_REVIEW_REQUIRED",
+  "failure_class": "plan",
+  "benchmark": {
+    "minimal_failing_input": "Replace with the smallest reproducible failure.",
+    "expected_failure": "Replace with the exact expected behavior."
+  },
+  "reproduction": {
+    "state": "FAILURE_REPRODUCED",
+    "input_sha256": "replace_with_failing_input_sha256",
+    "observed_failure": "Replace with the observed failure.",
+    "receipt_sha256": "replace_with_receipt_sha256"
+  },
+  "fix_target": {
+    "component": "replace_component",
+    "change": "Replace with the smallest proposed repair."
+  },
+  "regressions": {
+    "focused": {
+      "scope": "focused",
+      "status": "PASS",
+      "tests": ["replace_focused_test"],
+      "receipt_sha256": "replace_with_focused_receipt_sha256"
+    },
+    "full": {
+      "scope": "full",
+      "status": "PASS",
+      "tests": ["replace_full_regression_suite"],
+      "receipt_sha256": "replace_with_full_receipt_sha256"
+    }
+  },
+  "pr_proposal": {
+    "state": "PR_REVIEW_REQUIRED",
+    "auto_merge": false,
+    "merged": false,
+    "human_review_required": true,
+    "reference": "proposal://replace_teach_case_id",
+    "summary": "Replace with a human-reviewable change summary."
+  }
+}

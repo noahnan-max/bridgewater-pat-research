@@ -1,0 +1,81 @@
+{
+  "manifest_version": "pat-public-source-manifest.v1",
+  "verification_mode": "public_reference_integrity",
+  "verified_locally_at": "2026-07-31T08:58:00+08:00",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=lXZb21CfeIY",
+    "video_id": "lXZb21CfeIY",
+    "title": "How Bridgewater Built an AI Analyst That Does Hours of Expert Research in Minutes",
+    "publisher": "LangChain",
+    "publisher_channel_id": "UCC-lyoTfSrcJzA1ab3APAgw",
+    "published_date": "2026-07-24",
+    "duration_seconds": 1544,
+    "duration_display": "25:44",
+    "speakers": [
+      "Brendan McManus",
+      "Michael Ran",
+      "Santi Weight"
+    ],
+    "metadata_sha256": "b8ba582b1cb377365739d9d4200693f05ea971553754a005a9908e9ba10ff2a8"
+  },
+  "english_caption": {
+    "language": "en",
+    "track_classification": "non_automatic_subtitle_track_exposed_by_youtube",
+    "track_evidence": "The publication page exposed English under subtitles and separately listed automatic captions.",
+    "sha256": "b3e849572778ecc91e53def265d82bc1494a8eb8f076567c3ab0ab33d03e4277",
+    "accuracy_note": "The track is primary to the publication page but may contain caption errors; it is not represented as a speaker-approved legal transcript.",
+    "redistributed": false
+  },
+  "risk_disclosure": {
+    "url": "https://www.bridgewater.com/risks-associated-with-use-of-ai-tools",
+    "retrieved_html_sha256": "0a306f992d9b9e43420bcac4bf7e976aaecfd2d78a388de2f79a25c8b3ec47ba",
+    "local_paraphrase": "bridgewater-ai-risk.md",
+    "retrieved_html_redistributed": false
+  },
+  "architecture_trace": {
+    "file": "pat-architecture-trace.md",
+    "minimum_timestamp_rows": 20,
+    "required_evidence_labels": [
+      "explicit_talk",
+      "local_implementation_guard",
+      "risk_disclosure"
+    ]
+  },
+  "excluded_from_public_release": [
+    {
+      "file": "transcript.en.vtt",
+      "sha256": "b3e849572778ecc91e53def265d82bc1494a8eb8f076567c3ab0ab33d03e4277",
+      "reason": "Full third-party captions are not redistributed."
+    },
+    {
+      "file": "transcript.en.md",
+      "sha256": "f97ceaaad8deff31e477fd81e3d9f6be642170a8036335382e3350568c33cb18",
+      "reason": "The normalized full transcript is not redistributed."
+    },
+    {
+      "file": "transcript.zh.reviewed.md",
+      "sha256": "b66621d067cae78ceb5eeca1198274fe9e5601a51d5c9e423664d76088c4796a",
+      "reason": "The full derivative translation is not redistributed."
+    },
+    {
+      "file": "bridgewater-ai-risk.html",
+      "sha256": "0a306f992d9b9e43420bcac4bf7e976aaecfd2d78a388de2f79a25c8b3ec47ba",
+      "reason": "Captured third-party HTML is not redistributed."
+    },
+    {
+      "file": "video-metadata.snapshot.json",
+      "sha256": "5a1cb672b2ee3bc67a881ebbaeb89f2fb0f051e31a7135d596dddab1483b364b",
+      "reason": "Raw acquisition metadata is not required for the public Skill."
+    }
+  ],
+  "architecture_authority": [
+    "video",
+    "english_caption",
+    "risk_disclosure"
+  ],
+  "excluded_as_architecture_authority": [
+    "commentary articles",
+    "existing Chinese source packs",
+    "other local investment workflows"
+  ]
+}

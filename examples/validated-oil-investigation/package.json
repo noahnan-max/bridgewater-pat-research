@@ -1,0 +1,784 @@
+{
+  "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+  "charts": [
+    {
+      "dataframe_id": "chart_frame_df",
+      "id": "oil_analog_scatter"
+    }
+  ],
+  "conclusions": [
+    {
+      "evidence_refs": [
+        "df:historical_analogs_df",
+        "chart:oil_analog_scatter"
+      ],
+      "text": "Historical analogs show heterogeneous price sensitivity."
+    }
+  ],
+  "dataframes": [
+    {
+      "data_sha256": "c19931bed99cabd683b1b2d9f9f19b27debd36ab8676231df10f8fb1129b4208",
+      "id": "event_docs_df",
+      "lineage_ref": "lineage:event_docs",
+      "task_id": "event_docs"
+    },
+    {
+      "data_sha256": "e9919246515eaaeb93ad4663ca649fde815187c4ce0e1b65ea6dde87bd14a575",
+      "id": "oil_events_df",
+      "lineage_ref": "lineage:oil_events",
+      "task_id": "oil_events"
+    },
+    {
+      "data_sha256": "e3e6ddac526fb2cd8a0bab8a294422847354e88310f42db284f12c48cc3dc1a1",
+      "id": "historical_analogs_df",
+      "lineage_ref": "lineage:historical_analogs",
+      "task_id": "historical_analogs"
+    },
+    {
+      "data_sha256": "dcd7f9b156475fc3a9e65388e1dee96aed8714003aa76265a4d68f2b2f392ed1",
+      "id": "chart_frame_df",
+      "lineage_ref": "lineage:chart_frame",
+      "task_id": "chart_frame"
+    }
+  ],
+  "decision_boundary": {
+    "broker_interface_absent": true,
+    "portfolio_decision_absent": true,
+    "trade_instruction_absent": true
+  },
+  "diagnostics": [
+    {
+      "evidence": "all embedded task results passed exact contract validation",
+      "id": "all_validators",
+      "status": "PASS"
+    }
+  ],
+  "execution_trace": [
+    {
+      "status": "PASS",
+      "task_id": "event_docs"
+    },
+    {
+      "status": "PASS",
+      "task_id": "oil_events"
+    },
+    {
+      "status": "PASS",
+      "task_id": "historical_analogs"
+    },
+    {
+      "status": "PASS",
+      "task_id": "chart_frame"
+    }
+  ],
+  "lineage": [
+    {
+      "authoritative_write": false,
+      "id": "event_docs"
+    },
+    {
+      "authoritative_write": false,
+      "id": "oil_events"
+    },
+    {
+      "authoritative_write": false,
+      "id": "historical_analogs"
+    },
+    {
+      "authoritative_write": false,
+      "id": "chart_frame"
+    }
+  ],
+  "package_id": "package_oil_001",
+  "plan_hash": "828795aa2ea04f7f68002bc2662528cd3012b771ba45336fa8e1a1f7a73e6faa",
+  "research_only": true,
+  "risk_notice": "AI-generated research may contain material inaccuracies, defects, or security weaknesses; diagnostics and sources require human review.",
+  "schema_version": "research-package.v1",
+  "sources": [
+    {
+      "id": "macro_research_memos",
+      "version": "2026-07-30"
+    },
+    {
+      "id": "oil_event_series",
+      "version": "2026-07-30"
+    }
+  ],
+  "state": "RESEARCH_READY",
+  "task_receipts": [
+    {
+      "result_hash": "aeb8a28251445e40360edbb2ca1884222a99207295e938654a18a7e688aebfa7",
+      "task_id": "event_docs",
+      "task_plan_hash": "fc4197bad0c211748381d838b60dfcc5a7f4121cbd03d0b6b17d4417b6b524aa",
+      "validation_status": "PASS"
+    },
+    {
+      "result_hash": "e188c81a319ead1b09fbc81bc6af9bed126b46ccb5567b35e744ec497e66477f",
+      "task_id": "oil_events",
+      "task_plan_hash": "54f6b0b9259b50e6ade0079784d3575f5e4ec5e4aac0b5b8db0ec85b9a37eeba",
+      "validation_status": "PASS"
+    },
+    {
+      "result_hash": "406e2b3ab31680cdeb160f260039052229b13c397e0dc722cda5107613a16313",
+      "task_id": "historical_analogs",
+      "task_plan_hash": "6166a6fb44f2dd93d47b31e06ef5f40f42948c2fa0fc4b040bbe0f47370b0302",
+      "validation_status": "PASS"
+    },
+    {
+      "result_hash": "59bdd89538f35377a6da6887a92793970b6d0369bdaa1f535df7abe387609b0d",
+      "task_id": "chart_frame",
+      "task_plan_hash": "0d786313103136a904d4d958014f7e6ed679251c02fba02085967b7c2c8b6120",
+      "validation_status": "PASS"
+    }
+  ],
+  "task_results": [
+    {
+      "cache_receipt": {
+        "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+        "code_hash": "50b18b99ac76325a46437440c928bcb8cc94e8fff2a730e902635cdd86fba5d5",
+        "data_versions": {
+          "macro_research_memos": "2026-07-30"
+        },
+        "dependency_hashes": {},
+        "output_data_sha256": "c19931bed99cabd683b1b2d9f9f19b27debd36ab8676231df10f8fb1129b4208",
+        "request_as_of": "2026-07-31T00:00:00+08:00",
+        "task_plan_hash": "fc4197bad0c211748381d838b60dfcc5a7f4121cbd03d0b6b17d4417b6b524aa"
+      },
+      "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+      "code_receipt": {
+        "language": "python",
+        "sha256": "50b18b99ac76325a46437440c928bcb8cc94e8fff2a730e902635cdd86fba5d5",
+        "source": "def run_event_docs(declared_inputs):\n    \"\"\"Generated task-scoped implementation fixture.\"\"\"\n    return declared_inputs\n"
+      },
+      "diagnostics": [
+        {
+          "check": "row_and_range_summary",
+          "evidence": "one materialized row checked against the exact schema",
+          "status": "PASS"
+        }
+      ],
+      "input_receipts": [
+        {
+          "id": "macro_research_memos",
+          "kind": "document_collection",
+          "sha256": "b39a14aeca4cd4b5ab92b1f8fa1a96bdf738958b08a48f4da1280f37ffaa774f",
+          "source_ref": "capability:macro_research_memos@2026-07-30"
+        }
+      ],
+      "lineage": {
+        "authoritative_write": false,
+        "code_sha256": "50b18b99ac76325a46437440c928bcb8cc94e8fff2a730e902635cdd86fba5d5",
+        "derived_artifact": true,
+        "inputs": [
+          "macro_research_memos"
+        ],
+        "output_data_sha256": "c19931bed99cabd683b1b2d9f9f19b27debd36ab8676231df10f8fb1129b4208"
+      },
+      "output": {
+        "columns": [
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "static",
+            "name": "document_id",
+            "nullable": false,
+            "semantic": "document key",
+            "unit": "identifier"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "event_id",
+            "nullable": false,
+            "semantic": "linked event key",
+            "unit": "identifier"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "date",
+            "frequency": "event",
+            "name": "published_date",
+            "nullable": false,
+            "semantic": "publication date",
+            "unit": "calendar_date"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "claim",
+            "nullable": false,
+            "semantic": "source-bounded research claim",
+            "unit": "text"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "source_url",
+            "nullable": false,
+            "semantic": "source locator",
+            "unit": "url"
+          }
+        ],
+        "data_sha256": "c19931bed99cabd683b1b2d9f9f19b27debd36ab8676231df10f8fb1129b4208",
+        "dataframe_name": "event_docs_df",
+        "row_count": 1,
+        "rows": [
+          {
+            "claim": "event_docs_claim",
+            "document_id": "event_docs_document_id",
+            "event_id": "event_docs_event_id",
+            "published_date": "2020-01-01",
+            "source_url": "event_docs_source_url"
+          }
+        ]
+      },
+      "plan_hash": "828795aa2ea04f7f68002bc2662528cd3012b771ba45336fa8e1a1f7a73e6faa",
+      "plan_id": "plan_oil_001",
+      "result_id": "result_event_docs",
+      "schema_version": "task-result.v1",
+      "state": "VALIDATING",
+      "task_id": "event_docs",
+      "task_plan_hash": "fc4197bad0c211748381d838b60dfcc5a7f4121cbd03d0b6b17d4417b6b524aa",
+      "validation_receipt": {
+        "engine": "ordinary_runtime",
+        "output_data_sha256": "c19931bed99cabd683b1b2d9f9f19b27debd36ab8676231df10f8fb1129b4208",
+        "receipt_sha256": "0b503cbab48797e20741e6edd5f671569938bb195ed9bcd7e9c5cc189a4f61e3",
+        "task_id": "event_docs",
+        "validation_results_sha256": "85f4a2677ac0e48ccd859f00eb830ad7cf63623c013c5d9c17ff67b30956ebbc"
+      },
+      "validation_results": [
+        {
+          "evidence": "ordinary runtime checked currency",
+          "status": "PASS",
+          "type": "currency"
+        },
+        {
+          "evidence": "ordinary runtime checked dimension",
+          "status": "PASS",
+          "type": "dimension"
+        },
+        {
+          "evidence": "ordinary runtime checked frequency",
+          "status": "PASS",
+          "type": "frequency"
+        },
+        {
+          "evidence": "ordinary runtime checked missingness",
+          "status": "PASS",
+          "type": "missingness"
+        },
+        {
+          "evidence": "ordinary runtime checked prior_consistency",
+          "status": "PASS",
+          "type": "prior_consistency"
+        },
+        {
+          "evidence": "ordinary runtime checked range",
+          "status": "PASS",
+          "type": "range"
+        },
+        {
+          "evidence": "ordinary runtime checked schema",
+          "status": "PASS",
+          "type": "schema"
+        }
+      ]
+    },
+    {
+      "cache_receipt": {
+        "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+        "code_hash": "07b23f3467e0d7d00d11fa46eea9e189b6dfe3b35c095789793c51b2bad405b2",
+        "data_versions": {
+          "oil_event_series": "2026-07-30"
+        },
+        "dependency_hashes": {},
+        "output_data_sha256": "e9919246515eaaeb93ad4663ca649fde815187c4ce0e1b65ea6dde87bd14a575",
+        "request_as_of": "2026-07-31T00:00:00+08:00",
+        "task_plan_hash": "54f6b0b9259b50e6ade0079784d3575f5e4ec5e4aac0b5b8db0ec85b9a37eeba"
+      },
+      "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+      "code_receipt": {
+        "language": "python",
+        "sha256": "07b23f3467e0d7d00d11fa46eea9e189b6dfe3b35c095789793c51b2bad405b2",
+        "source": "def run_oil_events(declared_inputs):\n    \"\"\"Generated task-scoped implementation fixture.\"\"\"\n    return declared_inputs\n"
+      },
+      "diagnostics": [
+        {
+          "check": "row_and_range_summary",
+          "evidence": "one materialized row checked against the exact schema",
+          "status": "PASS"
+        }
+      ],
+      "input_receipts": [
+        {
+          "id": "oil_event_series",
+          "kind": "dataset",
+          "sha256": "04439f5b9bca8b6585d5ab9f6cdc7635e3c4b39350e7e85babdae6b107e21259",
+          "source_ref": "capability:oil_event_series@2026-07-30"
+        }
+      ],
+      "lineage": {
+        "authoritative_write": false,
+        "code_sha256": "07b23f3467e0d7d00d11fa46eea9e189b6dfe3b35c095789793c51b2bad405b2",
+        "derived_artifact": true,
+        "inputs": [
+          "oil_event_series"
+        ],
+        "output_data_sha256": "e9919246515eaaeb93ad4663ca649fde815187c4ce0e1b65ea6dde87bd14a575"
+      },
+      "output": {
+        "columns": [
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "event_id",
+            "nullable": false,
+            "semantic": "historical event key",
+            "unit": "identifier"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "date",
+            "frequency": "event",
+            "name": "date",
+            "nullable": false,
+            "semantic": "event start date",
+            "unit": "calendar_date"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "country",
+            "nullable": false,
+            "semantic": "affected producer",
+            "unit": "country"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "float64",
+            "frequency": "daily",
+            "name": "supply_loss_mbd",
+            "nullable": true,
+            "semantic": "estimated supply loss",
+            "unit": "million_barrels_per_day"
+          },
+          {
+            "currency": "USD",
+            "dtype": "float64",
+            "frequency": "event_window_30d",
+            "name": "brent_return_30d",
+            "nullable": true,
+            "semantic": "Brent price return",
+            "unit": "decimal_return"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "source_id",
+            "nullable": false,
+            "semantic": "source lineage",
+            "unit": "identifier"
+          }
+        ],
+        "data_sha256": "e9919246515eaaeb93ad4663ca649fde815187c4ce0e1b65ea6dde87bd14a575",
+        "dataframe_name": "oil_events_df",
+        "row_count": 1,
+        "rows": [
+          {
+            "brent_return_30d": 1.0,
+            "country": "oil_events_country",
+            "date": "2020-01-01",
+            "event_id": "oil_events_event_id",
+            "source_id": "oil_events_source_id",
+            "supply_loss_mbd": 1.0
+          }
+        ]
+      },
+      "plan_hash": "828795aa2ea04f7f68002bc2662528cd3012b771ba45336fa8e1a1f7a73e6faa",
+      "plan_id": "plan_oil_001",
+      "result_id": "result_oil_events",
+      "schema_version": "task-result.v1",
+      "state": "VALIDATING",
+      "task_id": "oil_events",
+      "task_plan_hash": "54f6b0b9259b50e6ade0079784d3575f5e4ec5e4aac0b5b8db0ec85b9a37eeba",
+      "validation_receipt": {
+        "engine": "ordinary_runtime",
+        "output_data_sha256": "e9919246515eaaeb93ad4663ca649fde815187c4ce0e1b65ea6dde87bd14a575",
+        "receipt_sha256": "28818f9ddc02303d642e3069471bf399c55d0fcdd818742602efecfaabd2b0f4",
+        "task_id": "oil_events",
+        "validation_results_sha256": "85f4a2677ac0e48ccd859f00eb830ad7cf63623c013c5d9c17ff67b30956ebbc"
+      },
+      "validation_results": [
+        {
+          "evidence": "ordinary runtime checked currency",
+          "status": "PASS",
+          "type": "currency"
+        },
+        {
+          "evidence": "ordinary runtime checked dimension",
+          "status": "PASS",
+          "type": "dimension"
+        },
+        {
+          "evidence": "ordinary runtime checked frequency",
+          "status": "PASS",
+          "type": "frequency"
+        },
+        {
+          "evidence": "ordinary runtime checked missingness",
+          "status": "PASS",
+          "type": "missingness"
+        },
+        {
+          "evidence": "ordinary runtime checked prior_consistency",
+          "status": "PASS",
+          "type": "prior_consistency"
+        },
+        {
+          "evidence": "ordinary runtime checked range",
+          "status": "PASS",
+          "type": "range"
+        },
+        {
+          "evidence": "ordinary runtime checked schema",
+          "status": "PASS",
+          "type": "schema"
+        }
+      ]
+    },
+    {
+      "cache_receipt": {
+        "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+        "code_hash": "4141cd5737eb80daf62f41c9f2ff7f9c8fda32406d550222fc777abea269bff4",
+        "data_versions": {},
+        "dependency_hashes": {
+          "event_docs": "c19931bed99cabd683b1b2d9f9f19b27debd36ab8676231df10f8fb1129b4208",
+          "oil_events": "e9919246515eaaeb93ad4663ca649fde815187c4ce0e1b65ea6dde87bd14a575"
+        },
+        "output_data_sha256": "e3e6ddac526fb2cd8a0bab8a294422847354e88310f42db284f12c48cc3dc1a1",
+        "request_as_of": "2026-07-31T00:00:00+08:00",
+        "task_plan_hash": "6166a6fb44f2dd93d47b31e06ef5f40f42948c2fa0fc4b040bbe0f47370b0302"
+      },
+      "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+      "code_receipt": {
+        "language": "python",
+        "sha256": "4141cd5737eb80daf62f41c9f2ff7f9c8fda32406d550222fc777abea269bff4",
+        "source": "def run_historical_analogs(declared_inputs):\n    \"\"\"Generated task-scoped implementation fixture.\"\"\"\n    return declared_inputs\n"
+      },
+      "diagnostics": [
+        {
+          "check": "row_and_range_summary",
+          "evidence": "one materialized row checked against the exact schema",
+          "status": "PASS"
+        }
+      ],
+      "input_receipts": [
+        {
+          "id": "oil_events",
+          "kind": "task",
+          "sha256": "e9919246515eaaeb93ad4663ca649fde815187c4ce0e1b65ea6dde87bd14a575",
+          "source_ref": "result:result_oil_events"
+        },
+        {
+          "id": "event_docs",
+          "kind": "task",
+          "sha256": "c19931bed99cabd683b1b2d9f9f19b27debd36ab8676231df10f8fb1129b4208",
+          "source_ref": "result:result_event_docs"
+        }
+      ],
+      "lineage": {
+        "authoritative_write": false,
+        "code_sha256": "4141cd5737eb80daf62f41c9f2ff7f9c8fda32406d550222fc777abea269bff4",
+        "derived_artifact": true,
+        "inputs": [
+          "oil_events",
+          "event_docs"
+        ],
+        "output_data_sha256": "e3e6ddac526fb2cd8a0bab8a294422847354e88310f42db284f12c48cc3dc1a1"
+      },
+      "output": {
+        "columns": [
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "event_id",
+            "nullable": false,
+            "semantic": "historical event key",
+            "unit": "identifier"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "date",
+            "frequency": "event",
+            "name": "event_date",
+            "nullable": false,
+            "semantic": "event start date",
+            "unit": "calendar_date"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "float64",
+            "frequency": "event",
+            "name": "peak_supply_loss_mbd",
+            "nullable": true,
+            "semantic": "peak supply loss",
+            "unit": "million_barrels_per_day"
+          },
+          {
+            "currency": "USD",
+            "dtype": "float64",
+            "frequency": "event_window_30d",
+            "name": "brent_return_30d",
+            "nullable": true,
+            "semantic": "Brent price return",
+            "unit": "decimal_return"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "context_summary",
+            "nullable": false,
+            "semantic": "document-grounded context",
+            "unit": "text"
+          }
+        ],
+        "data_sha256": "e3e6ddac526fb2cd8a0bab8a294422847354e88310f42db284f12c48cc3dc1a1",
+        "dataframe_name": "historical_analogs_df",
+        "row_count": 1,
+        "rows": [
+          {
+            "brent_return_30d": 1.0,
+            "context_summary": "historical_analogs_context_summary",
+            "event_date": "2020-01-01",
+            "event_id": "historical_analogs_event_id",
+            "peak_supply_loss_mbd": 1.0
+          }
+        ]
+      },
+      "plan_hash": "828795aa2ea04f7f68002bc2662528cd3012b771ba45336fa8e1a1f7a73e6faa",
+      "plan_id": "plan_oil_001",
+      "result_id": "result_historical_analogs",
+      "schema_version": "task-result.v1",
+      "state": "VALIDATING",
+      "task_id": "historical_analogs",
+      "task_plan_hash": "6166a6fb44f2dd93d47b31e06ef5f40f42948c2fa0fc4b040bbe0f47370b0302",
+      "validation_receipt": {
+        "engine": "ordinary_runtime",
+        "output_data_sha256": "e3e6ddac526fb2cd8a0bab8a294422847354e88310f42db284f12c48cc3dc1a1",
+        "receipt_sha256": "5dae84a9bf578d86debe1815c160a982d84024db25008c3fccb674f986c5cb4e",
+        "task_id": "historical_analogs",
+        "validation_results_sha256": "85f4a2677ac0e48ccd859f00eb830ad7cf63623c013c5d9c17ff67b30956ebbc"
+      },
+      "validation_results": [
+        {
+          "evidence": "ordinary runtime checked currency",
+          "status": "PASS",
+          "type": "currency"
+        },
+        {
+          "evidence": "ordinary runtime checked dimension",
+          "status": "PASS",
+          "type": "dimension"
+        },
+        {
+          "evidence": "ordinary runtime checked frequency",
+          "status": "PASS",
+          "type": "frequency"
+        },
+        {
+          "evidence": "ordinary runtime checked missingness",
+          "status": "PASS",
+          "type": "missingness"
+        },
+        {
+          "evidence": "ordinary runtime checked prior_consistency",
+          "status": "PASS",
+          "type": "prior_consistency"
+        },
+        {
+          "evidence": "ordinary runtime checked range",
+          "status": "PASS",
+          "type": "range"
+        },
+        {
+          "evidence": "ordinary runtime checked schema",
+          "status": "PASS",
+          "type": "schema"
+        }
+      ]
+    },
+    {
+      "cache_receipt": {
+        "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+        "code_hash": "b7081b0ca0b73e92fb166438d361337e61041cbca518e7f193c65cede5f96be9",
+        "data_versions": {},
+        "dependency_hashes": {
+          "historical_analogs": "e3e6ddac526fb2cd8a0bab8a294422847354e88310f42db284f12c48cc3dc1a1"
+        },
+        "output_data_sha256": "dcd7f9b156475fc3a9e65388e1dee96aed8714003aa76265a4d68f2b2f392ed1",
+        "request_as_of": "2026-07-31T00:00:00+08:00",
+        "task_plan_hash": "0d786313103136a904d4d958014f7e6ed679251c02fba02085967b7c2c8b6120"
+      },
+      "capability_digest": "d2991cdd3e25080562f19c64ab2e0dae05cd6d30bb0eff1eb56e8df2f55493de",
+      "code_receipt": {
+        "language": "python",
+        "sha256": "b7081b0ca0b73e92fb166438d361337e61041cbca518e7f193c65cede5f96be9",
+        "source": "def run_chart_frame(declared_inputs):\n    \"\"\"Generated task-scoped implementation fixture.\"\"\"\n    return declared_inputs\n"
+      },
+      "diagnostics": [
+        {
+          "check": "row_and_range_summary",
+          "evidence": "one materialized row checked against the exact schema",
+          "status": "PASS"
+        }
+      ],
+      "input_receipts": [
+        {
+          "id": "historical_analogs",
+          "kind": "task",
+          "sha256": "e3e6ddac526fb2cd8a0bab8a294422847354e88310f42db284f12c48cc3dc1a1",
+          "source_ref": "result:result_historical_analogs"
+        }
+      ],
+      "lineage": {
+        "authoritative_write": false,
+        "code_sha256": "b7081b0ca0b73e92fb166438d361337e61041cbca518e7f193c65cede5f96be9",
+        "derived_artifact": true,
+        "inputs": [
+          "historical_analogs"
+        ],
+        "output_data_sha256": "dcd7f9b156475fc3a9e65388e1dee96aed8714003aa76265a4d68f2b2f392ed1"
+      },
+      "output": {
+        "columns": [
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "event_id",
+            "nullable": false,
+            "semantic": "historical event key",
+            "unit": "identifier"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "date",
+            "frequency": "event",
+            "name": "event_date",
+            "nullable": false,
+            "semantic": "event start date",
+            "unit": "calendar_date"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "float64",
+            "frequency": "event",
+            "name": "peak_supply_loss_mbd",
+            "nullable": true,
+            "semantic": "peak supply loss",
+            "unit": "million_barrels_per_day"
+          },
+          {
+            "currency": "USD",
+            "dtype": "float64",
+            "frequency": "event_window_30d",
+            "name": "brent_return_30d",
+            "nullable": true,
+            "semantic": "Brent price return",
+            "unit": "decimal_return"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "context_summary",
+            "nullable": false,
+            "semantic": "document-grounded context",
+            "unit": "text"
+          },
+          {
+            "currency": "not_applicable",
+            "dtype": "string",
+            "frequency": "event",
+            "name": "label",
+            "nullable": false,
+            "semantic": "chart label",
+            "unit": "text"
+          }
+        ],
+        "data_sha256": "dcd7f9b156475fc3a9e65388e1dee96aed8714003aa76265a4d68f2b2f392ed1",
+        "dataframe_name": "chart_frame_df",
+        "row_count": 1,
+        "rows": [
+          {
+            "brent_return_30d": 1.0,
+            "context_summary": "chart_frame_context_summary",
+            "event_date": "2020-01-01",
+            "event_id": "chart_frame_event_id",
+            "label": "chart_frame_label",
+            "peak_supply_loss_mbd": 1.0
+          }
+        ]
+      },
+      "plan_hash": "828795aa2ea04f7f68002bc2662528cd3012b771ba45336fa8e1a1f7a73e6faa",
+      "plan_id": "plan_oil_001",
+      "result_id": "result_chart_frame",
+      "schema_version": "task-result.v1",
+      "state": "VALIDATING",
+      "task_id": "chart_frame",
+      "task_plan_hash": "0d786313103136a904d4d958014f7e6ed679251c02fba02085967b7c2c8b6120",
+      "validation_receipt": {
+        "engine": "ordinary_runtime",
+        "output_data_sha256": "dcd7f9b156475fc3a9e65388e1dee96aed8714003aa76265a4d68f2b2f392ed1",
+        "receipt_sha256": "6665f09f502026068d6dd8ee9e55eb124ab00bd2965d3ab516c17e82e4e3e483",
+        "task_id": "chart_frame",
+        "validation_results_sha256": "85f4a2677ac0e48ccd859f00eb830ad7cf63623c013c5d9c17ff67b30956ebbc"
+      },
+      "validation_results": [
+        {
+          "evidence": "ordinary runtime checked currency",
+          "status": "PASS",
+          "type": "currency"
+        },
+        {
+          "evidence": "ordinary runtime checked dimension",
+          "status": "PASS",
+          "type": "dimension"
+        },
+        {
+          "evidence": "ordinary runtime checked frequency",
+          "status": "PASS",
+          "type": "frequency"
+        },
+        {
+          "evidence": "ordinary runtime checked missingness",
+          "status": "PASS",
+          "type": "missingness"
+        },
+        {
+          "evidence": "ordinary runtime checked prior_consistency",
+          "status": "PASS",
+          "type": "prior_consistency"
+        },
+        {
+          "evidence": "ordinary runtime checked range",
+          "status": "PASS",
+          "type": "range"
+        },
+        {
+          "evidence": "ordinary runtime checked schema",
+          "status": "PASS",
+          "type": "schema"
+        }
+      ]
+    }
+  ]
+}
